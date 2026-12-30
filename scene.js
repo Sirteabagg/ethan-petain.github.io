@@ -164,7 +164,7 @@ const OUTILS = [
   /* Du ticket au SQL : un mur de données, les réponses s'allument. */
   (o, f, i, t) => {
     const c = i % COL, l = Math.floor(i / COL), x = (c - (COL - 1) / 2) / COL, k = ((i * 7919) % 1000) / 1000 < 0.045 ? 1 : 0;
-    o.p.set(x * 11, (l - (LIG - 1) / 2) * (petit ? 0.27 : 0.235), -Math.cos(x * 2.2) * 2.4 + 2.2 + k * 1.1 + Math.sin(t * 1.2 + c * 0.35 + l * 0.2) * 0.04); debout(o, 0, -x * 1.5); o.s = 0.2 + k * 0.13; o.vif = k;
+    o.p.set(petit ? x * 11 : x * 7.4 + 1.05, (l - (LIG - 1) / 2) * (petit ? 0.27 : 0.235), -Math.cos(x * 2.2) * 2.4 + 2.2 + k * 1.1 + Math.sin(t * 1.2 + c * 0.35 + l * 0.2) * 0.04); debout(o, 0, -x * 1.5); o.s = 0.2 + k * 0.13; o.vif = k;
   },
   /* Les litiges : le plateau sous la chaise au pied manquant. */
   (o, f, i) => { const r = Math.sqrt((i + 0.5) / N) * 4.6, tour = i * 2.39996; o.p.set(Math.cos(tour) * r, -2.98 + i * 0.00002, Math.sin(tour) * r); aPlat(o, -tour + Math.PI / 2 + f.d * 0.25); o.s = 0.34; o.vif = 0; },
