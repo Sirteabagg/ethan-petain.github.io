@@ -1,311 +1,128 @@
+@font-face{font-family:"Funnel Display";src:url(polices/funnel-display.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Funnel Sans";src:url(polices/funnel-sans.woff2) format("woff2");font-weight:300 800;font-display:swap}
 
-html {
-    scroll-behavior: smooth;
-}
+:root{--prune:#2b0a1e;--framboise:#b5123f;--papier:#fffaf5;--jaune:#ffd21f;--doux:#6f4c5e;--filet:#eadbd8;
+  --ciel:#2b0a1e;--halo:#6b1c3c;--encre:var(--prune);
+  --titre:"Funnel Display","Avenir Next","Segoe UI",sans-serif;--texte:"Funnel Sans","Avenir Next","Segoe UI",sans-serif}
+.nuit{--encre:#fff6f1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:var(--ciel);color:var(--encre);font:17px/1.5 var(--texte);overflow-x:clip}
+h1,h2,h3{font-family:var(--titre);margin:0;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(44px,6.5vw,118px);line-height:.94;letter-spacing:-.045em}
+h2{font-size:clamp(36px,4.7vw,74px);line-height:.98;letter-spacing:-.035em}
+h3{font-size:22px;line-height:1.15;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em}
+html[lang=fr] [lang=en],html[lang=en] [lang=fr],[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--framboise);outline-offset:3px}
+.nuit :focus-visible{outline-color:var(--jaune)}
 
-body {
-    background: linear-gradient(120deg, #203a74 0%, #2443a8 100%);
-    font-family: 'Roboto', Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-}
-.cv-container {
-    max-width: 700px;
-    background: rgba(25, 45, 90, 0.9);
-    margin: 50px auto;
-    padding: 40px 30px;
-    border-radius: 20px;
-    box-shadow: 0 4px 32px #1787e6bb;
-    color: #e4eefd;
-}
-header h1 {
-    font-family: 'Montserrat', Arial, sans-serif;
-    letter-spacing: 2px;
-    font-size: 3em;
-    color: #169cf3;
-    text-shadow: 0 0 16px #1787e6cc;
-    margin-bottom: 4px;
-}
-header h2 {
-    color: #5eb3ff;
-    font-weight: 400;
-    margin-top: 6px;
-    font-size: 1.5em;
-    text-shadow: 0 0 10px #2443a8cc;
-}
-.contact {
-    margin-bottom: 16px;
-    font-size: 1.07em;
-}
-.skills h2 {
-    color: #40b4e6;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-}
-.skill-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-.skill-badges span {
-    background: linear-gradient(90deg, #1787e6 40%, #5eb3ff 100%);
-    color: #2641a5;
-    border-radius: 10px;
-    padding: 6px 14px;
-    font-weight: 700;
-    font-family: 'Montserrat', Arial, sans-serif;
-    box-shadow: 0 2px 8px #40b4e6bb;
-    font-size: 1em;
-}
-.timeline-container {
-    position: relative;
-    margin-left: 18px;
-    padding-left: 24px;
-    border-left: 3px solid #169cf3;
-}
+/* Le ciel est un dégradé CSS ; la 3D se pose dessus, transparente. */
+#ciel{position:fixed;inset:0;z-index:-2;background:radial-gradient(90vmax 70vmax at 68% 42%,var(--halo),transparent 72%),var(--ciel)}
+#toile{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;touch-action:pan-y;display:block}
+.sans3d #toile,.sans3d .etiquette{display:none}
+main{position:relative;z-index:1;pointer-events:none}
+main :is(a,button,input,label,.plein,form,h1,h2,.intro){pointer-events:auto}
 
-.timeline-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 20px;
-}
+button,.bouton{font:600 17px/1.2 var(--texte);min-height:48px;padding:13px 22px;border:0;border-radius:99px;cursor:pointer;color:#fff;background:var(--prune);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,color .2s,transform .2s}
+button:hover,.bouton:hover{background:var(--framboise)}
+button:active,.bouton:active{transform:scale(.97)}
+.nuit .clair{background:var(--jaune);color:var(--prune)}.nuit .clair:hover{background:#fff}
 
-.timeline-dot {
-    width: 14px;
-    height: 14px;
-    background: linear-gradient(120deg, #5eb3ff 60%, #169cf3 100%);
-    border-radius: 50%;
-    margin-right: 14px;
-    box-shadow: 0 0 8px #169cf3aa;
-    position: absolute;
-    left: -24px;
-}
-
-.timeline-content {
-    background: rgba(30, 56, 105, 0.93);
-    padding: 12px 20px;
-    border-radius: 10px;
-    color: #e4eefd;
-    box-shadow: 0 1px 8px #1787e655;
-    min-width: 250px;
-}
-
-.timeline-date {
-    font-weight: bold;
-    color: #40b4e6;
-    font-family: 'Montserrat', Arial, sans-serif;
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-    display: block;
-}
-
-.company {
-    color: #5eb3ff;
-    margin-left: 6px;
-    font-style: italic;
-}
-
-ul {
-    list-style: none;
-    padding: 0;
-    font-size: 1.07em;
-}
-li {
-    margin-bottom: 8px;
-}
-
-.contact-accroche {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 30px;
-  margin-bottom: 24px;
-  background: rgba(30, 56, 105, 0.87);
-  border-radius: 16px;
-  box-shadow: 0 2px 14px #169cf399;
-  padding: 20px;
-}
-
-.contact-accroche a {
-  color: #5eb3ff;
-  text-decoration: underline;
-}
-
-.accroche p {
-  font-style: italic;
-  color: #e4eefd;
-  margin-top: 0;
-}
-
-.tool-badges, .lang-badges, .hobbies-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.tool-badges span, .lang-badges span, .hobbies-badges span {
-  background: linear-gradient(90deg, #40b4e6 60%, #1787e6 100%);
-  color: #2641a5;
-  border-radius: 10px;
-  padding: 6px 16px;
-  font-weight: 700;
-  font-family: 'Montserrat', Arial, sans-serif;
-  box-shadow: 0 2px 8px #40b4e6bb;
-  font-size: 1em;
-}
+.barre{position:fixed;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:18px max(3.4vw,16px);pointer-events:none}
+.barre>*{pointer-events:auto}
+.barre .nom{font:600 21px/1 var(--titre);letter-spacing:-.02em;text-decoration:none;margin-right:auto;padding:12px 0}
+.barre button,.barre .bouton{min-height:44px;padding:10px 18px;font-size:16px}
+#langue{background:var(--ciel);color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
+#langue:hover{background:var(--encre);color:var(--ciel)}
 
 
-.navbar {
-    width: 100%;
-    background: linear-gradient(120deg, #203a74 70%, #2443a8 100%);
-    box-shadow: 0 2px 12px #2443a877;
-    position: sticky;
-    top: 0;
-    left: 0;
-    z-index: 100;
-    margin-bottom: 18px;
-}
-.navbar ul {
-    display: flex;
-    justify-content: center;
-    padding: 0;
-    margin: 0;
-    list-style: none;
-}
-.navbar ul li {
-    margin: 0 16px; 
-}
-.navbar a {
-    color: #e4eefd;
-    font-family: "Montserrat", Arial, sans-serif;
-    font-weight: 700;
-    text-decoration: none;
-    font-size: 1em;
-    padding: 18px 0 10px 0;
-    display: block;
-    transition: color 0.2s;
-}
-.navbar a:hover,
-.navbar a:focus {
-    color: #5eb3ff;
-}
-@media (max-width: 600px) {
-    .navbar ul {
-        flex-direction: column;
-        align-items: center;
-    }
-    .navbar ul li {
-        margin: 10px 0;
-    }
-}
+.creux{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
+.creux:hover{background:var(--encre);color:var(--ciel)}
 
+/* Chapitres : le texte reste en place pendant que la scène 3D bouge derrière. */
+.chapitre{min-height:190vh;padding-inline:max(3.4vw,16px)}
+.scene{position:sticky;top:0;min-height:100vh;min-height:100svh;display:grid;align-content:center;justify-items:start;gap:20px;width:min(46%,640px);padding-block:84px 40px;opacity:var(--la,1)}
+.intro{font-size:clamp(17px,1.4vw,22px);max-width:42ch}
+.scene small{font-size:14px;line-height:1.5;max-width:58ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ouverture{min-height:150vh}
+.ouverture .scene{width:100%;align-content:start;padding-top:clamp(84px,12vh,130px);gap:22px}
+.ouverture h1{max-width:15.5em}
+.ouverture .intro{max-width:min(76ch,64vw)}
 
-.carrousel-section {
-  margin-top: 36px;
-  margin-bottom: 36px;
-}
-.carrousel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  max-width: 600px;
-  margin: 0 auto;
-}
-.carrousel-btn {
-  background: linear-gradient(160deg, #169cf3 50%, #203a74 100%);
-  color: #e4eefd;
-  border: none;
-  font-size: 2.1em;
-  border-radius: 50%;
-  cursor: pointer;
-  width: 48px;
-  height: 48px;
-  box-shadow: 0 2px 8px #169cf3bb;
-  margin: 0 14px;
-  transition: background 0.2s;
-}
-.carrousel-btn:hover { background: #5eb3ff; }
+/* La journée des bots, sous une grande horloge fixe. */
+#bots{position:relative}
+.cadran{position:sticky;top:clamp(76px,10vh,104px);z-index:1;height:0;padding-inline:max(3.4vw,16px);opacity:var(--cadran,0)}
+.cadran h2{font:600 clamp(18px,1.6vw,25px)/1.2 var(--titre);letter-spacing:-.015em}
+#heure{font:600 clamp(92px,14.5vw,250px)/.86 var(--titre);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-left:-.05em}
+.pas{min-height:165vh}
+.pas .scene{align-content:end;gap:8px;padding-bottom:clamp(36px,8vh,84px)}
+.pas h3{font-size:clamp(34px,3.7vw,60px);line-height:1;letter-spacing:-.03em}
+.quand{font-weight:600}
+.metier{font:500 clamp(19px,1.6vw,25px)/1.2 var(--titre)}
+.pas .intro{margin-top:10px}
+.regle{font-weight:700;font-size:clamp(17px,1.4vw,22px);max-width:42ch;margin-top:4px}
 
-.carrousel-track {
-  width: 100%;
-  overflow: hidden;
-  min-height: 160px;
-}
+.etiquette{position:fixed;left:0;top:0;z-index:2;pointer-events:none;background:var(--papier);color:var(--prune);font:600 16px/1 var(--texte);padding:9px 13px;border-radius:99px;opacity:0;transition:opacity .2s;white-space:nowrap}
 
-.carrousel-slide {
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: rgba(25,45,90,0.93);
-  box-shadow: 0 2px 12px #1787e6bb;
-  border-radius: 16px;
-  padding: 24px;
-  margin: 10px;
-  min-height: 150px;
-  position: absolute;
-  width: 85%;
-  top: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 1s, transform 1s cubic-bezier(.54,.01,.45,1.01);
-  /* slide/fade by default */
-}
+/* Stocklear : une seule page. */
+#stocklear{min-height:160vh}
+#stocklear .scene{gap:14px;width:min(48%,680px)}
+#outils{list-style:none;margin:6px 0 0;padding:0;width:100%}
+#outils li{border-top:1.5px solid color-mix(in srgb,var(--prune) 30%,transparent)}
+#outils button{all:unset;pointer-events:auto;box-sizing:border-box;cursor:pointer;display:block;width:100%;min-height:46px;padding:9px 0;font:600 clamp(20px,1.75vw,28px)/1.15 var(--titre);letter-spacing:-.02em;color:color-mix(in srgb,var(--prune) 74%,transparent);transition:color .2s,padding .3s}
+#outils button:hover{color:var(--framboise);padding-left:8px}
+#outils button[aria-expanded=true]{color:var(--framboise)}
+#outils button:focus-visible{outline:3px solid var(--framboise);outline-offset:2px}
+#outils div{padding-bottom:14px;max-width:56ch}
+#outils small{display:block;margin-top:5px;color:var(--doux);font-weight:600}
+#voix .scene{gap:22px}
 
-.carrousel-slide.active {
-  display: flex;
-  opacity: 1;
-  pointer-events: auto;
-  position: relative;
-  transform: translateX(0);
-  z-index: 1;
-}
+/* Partie claire, sans 3D */
+.plein{background:#fff;color:var(--prune);padding:clamp(72px,10vw,150px) max(3.4vw,16px);position:relative}
+.deux{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:30px clamp(28px,5vw,90px)}
+.deux+.deux{margin-top:clamp(60px,8vw,110px)}
+.deux h2{font-size:clamp(30px,3.2vw,48px)}
+.lignes{list-style:none;margin:0;padding:0}
+.lignes li{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,6fr);gap:6px 28px;padding:22px 0;border-top:1.5px solid var(--prune)}
+.lignes time{color:var(--doux);display:block;font:500 16px/1.4 var(--texte);letter-spacing:0;margin-top:4px}
 
-.carrousel-slide.slide-left {
-  transform: translateX(-60px);
-  opacity: 0;
-  transition: opacity 1s, transform 1s;
-}
-.carrousel-slide.slide-right {
-  transform: translateX(60px);
-  opacity: 0;
-  transition: opacity 1s, transform 1s;
-}
+/* La convention : une vraie feuille, avec une ligne vide. */
+.fin{min-height:130vh}
+.fin .scene{gap:18px;width:min(50%,660px)}
+#convention{background:var(--papier);color:var(--prune);width:100%;border-radius:4px;padding:clamp(22px,2.8vw,44px);display:grid;gap:18px;justify-items:start;box-shadow:0 34px 70px -34px rgba(43,10,30,.6)}
+#convention h2{font-size:clamp(32px,3.7vw,58px)}
+#convention dl{margin:0;width:100%}
+#convention dl div{display:grid;grid-template-columns:minmax(0,8.2em) minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--filet)}
+#convention dt{color:var(--doux)}
+#convention dd{margin:0;font:600 19px/1.3 var(--titre)}
+#convention .vide{border-top:0;align-items:center;margin-top:4px}
+#convention input{width:100%;min-height:56px;padding:8px 14px;border:0;border-bottom:3px solid var(--framboise);border-radius:4px 4px 0 0;background:#ffe9a8;color:var(--prune);font:600 clamp(20px,1.8vw,27px)/1.2 var(--titre)}
+#convention input::placeholder{color:var(--doux);opacity:1}
+#convention>button{background:var(--framboise);font-size:19px;padding:15px 28px}
+#convention>button:hover{background:var(--prune)}
+#convention small{color:var(--doux)}
+#adresse{font:600 19px/1.2 var(--titre);user-select:all;margin-right:4px}
+.fin .actions :is(button,a){min-height:44px;padding:9px 17px;font-size:16px}
+footer{position:relative;z-index:1;background:var(--prune);color:#f3dcd8;padding:22px max(3.4vw,16px);font-size:15px}
 
-.carrousel-slide h3 {
-  color: #5eb3ff;
-  margin-bottom: 8px;
+@media(max-width:900px){
+  .barre{position:absolute;padding-block:12px}
+  .barre .clair{display:none}
+  .scene,#stocklear .scene,.fin .scene{width:100%;align-content:end;padding-block:76px 26px;gap:12px}
+  .ouverture{min-height:135svh}.ouverture .scene{align-content:start;padding-top:86px;gap:18px}
+  .chapitre{min-height:170svh}.pas{min-height:160svh}
+  .cadran{top:26px}#heure{font-size:clamp(76px,23vw,180px)}
+  .pas .scene{padding-bottom:26px;gap:6px}
+  #stocklear{min-height:0;padding-bottom:20svh;padding-top:44svh}#stocklear .scene{position:static;min-height:0;background:var(--papier);border-radius:4px;padding:22px 18px 8px;box-shadow:0 34px 70px -34px rgba(43,10,30,.5)}
+  .ouverture .intro{max-width:none}.pas h3{font-size:clamp(28px,7.5vw,56px)}
+  .fin{min-height:0}.fin .scene{position:static;padding-top:46svh}
+  .deux,.lignes li{grid-template-columns:minmax(0,1fr)}
+  .etiquette{font-size:14px;padding:7px 10px}
+  #convention dl div{grid-template-columns:minmax(0,6.4em) minmax(0,1fr)}
 }
-.carrousel-slide p {
-  color: #e4eefd;
-  margin-bottom: 10px;
-  text-align: center;
-}
-.github-btn {
-  background: linear-gradient(90deg, #1787e6 40%, #5eb3ff 100%);
-  border: none;
-  color: #2641a5;
-  font-weight: 700;
-  border-radius: 10px;
-  padding: 8px 22px;
-  font-size: 1.08em;
-  font-family: 'Montserrat', Arial, sans-serif;
-  box-shadow: 0 2px 8px #40b4e6bb;
-  text-decoration: none;
-  margin-top: 8px;
-  transition: background 0.2s;
-}
-.github-btn:hover { background: #169cf3; color: #e4eefd; }
-
-
-
-
-footer {
-    margin-top: 38px;
-    font-size: 1.1em;
-    text-align: center;
-    color: #5eb3ff;
-}
-
+/* Fenêtre basse : la convention défile au lieu d'être coupée. */
+@media(min-width:901px) and (max-height:820px){.fin .scene{position:relative}.fin{min-height:0}#convention{gap:12px;padding-block:22px}#convention dl div{padding:5px 0}#stocklear .scene{gap:8px;padding-block:74px 16px}#stocklear h2{font-size:clamp(34px,3.7vw,56px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

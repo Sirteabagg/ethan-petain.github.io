@@ -1,217 +1,175 @@
 <!DOCTYPE html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <title>
-      CV - Ethan Petain - 4e année en école d'ingénieur spécialisé en IA et Data
-    </title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <nav class="navbar">
-      <ul>
-        <li><a href="#accueil">Accueil</a></li>
-        <li><a href="#competences">Compétences</a></li>
-        <li><a href="#exp">Expérience</a></li>
-        <li><a href="#formation">Formation</a></li>
-        <li><a href="#hobbies">Centres d’intérêt</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <div class="cv-container">
-      <header id="accueil">
-        <h1>Ethan Petain</h1>
-        <h2>Ingénieur IA & Data Science</h2>
-      </header>
+<html lang="fr" class="nuit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ethan Petain, stage en IA et automatisation</title>
+<meta name="description" content="Votre prochain stagiaire arrive avec vingt bots. Ethan Petain, futur ingénieur en IA, cherche un stage de six mois à Montréal, dès mars 2027.">
+<meta property="og:title" content="Ethan Petain, stagiaire. Livré avec vingt bots.">
+<meta property="og:description" content="Futur ingénieur en IA. Stage de six mois à Montréal, dès mars 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ethan1384.github.io/ethan-petain/">
+<meta property="og:image" content="https://ethan1384.github.io/ethan-petain/medias/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b0a1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b0a1e'/%3E%3Cpath d='M9 6h11l4 5v15H9z' fill='%23ffd21f'/%3E%3Cpath d='M12 14h9M12 18h9M12 22h5' stroke='%232b0a1e' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="polices/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.js">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="ciel"></div>
+<canvas id="toile" aria-hidden="true"></canvas>
+<div aria-hidden="true"><span class="etiquette"></span><span class="etiquette"></span><span class="etiquette"></span><span class="etiquette"></span><span class="etiquette"></span></div>
 
-      <section class="contact-accroche" id="contact">
-        <div class="contact-info">
-          <p>
-            <strong>Email :</strong> ethan.petain@gmail.com<br />
-            <strong>Téléphone :</strong> 06 58 67 14 22<br />
-            <strong>LinkedIn :</strong>
-            <a href="http://linkedin.com/in/ethan-petain"
-              >linkedin.com/in/ethan-petain</a
-            >
-          </p>
-        </div>
-        <div class="accroche">
-          <p>
-            Mettre mes compétences en développement, mon intérêt pour l’IA et la
-            data au service de projets innovants, avec enthousiasme et esprit
-            d’initiative, pour aider votre entreprise à exploiter la donnée et
-            booster la performance !
-          </p>
-        </div>
-      </section>
+<header class="barre">
+  <a class="nom" href="#debut">Ethan Petain</a>
+  <button id="langue"><span lang="fr">English</span><span lang="en">Français</span></button>
+  <a class="bouton clair" href="#contact"><span lang="fr">Me contacter</span><span lang="en">Contact me</span></a>
+</header>
 
-      <section class="skills-tools-langues" id="competences">
-        <h2>Compétences</h2>
-        <div class="skill-badges">
-          <span>Python</span>
-          <span>C</span>
-          <span>Java</span>
-          <span>SQL</span>
-          <span>Machine Learning</span>
-          <span>Deep Learning</span>
-          <span>Machne Learning</span>
-        </div>
-        <h2>Outils</h2>
-        <div class="tool-badges">
-          <span>Git</span>
-          <span>Clion</span>
-          <span>Pycharm</span>
-          <span>Kaggle</span>
-          <span>VS Code</span>
-          <span>MongoDB</span>
-        </div>
-        <h2>Langues</h2>
-        <div class="lang-badges">
-          <span>Français (natif)</span>
-          <span>Anglais (B2)</span>
-          <span>Allemand (A2)</span>
-          <span>Japonais (A1)</span>
-        </div>
-      </section>
+<main>
+<section class="chapitre ouverture" id="debut" data-chapitre>
+  <div class="scene">
+    <h1><span lang="fr">Votre prochain stagiaire arrive avec vingt bots.</span><span lang="en">Your next intern comes with twenty bots.</span></h1>
+    <p class="intro"><span lang="fr">Je suis Ethan Petain, futur ingénieur en IA. J’ai construit une équipe de bots qui m’avance dans tout ce que je fais. Je cherche un stage de six mois à Montréal, dès mars 2027, pour faire pareil chez vous.</span><span lang="en">I’m Ethan Petain, an AI engineering student. I built a team of bots that moves everything I do forward. I’m looking for a six-month internship in Montréal, from March 2027, to do the same for you.</span></p>
+    <div class="actions"><a class="bouton clair" href="#bots"><span lang="fr">Voir leur journée</span><span lang="en">See their day</span></a><a class="bouton creux" href="#contact"><span lang="fr">M’embaucher</span><span lang="en">Hire me</span></a></div>
+  </div>
+</section>
 
-      <section class="timeline" id="formation">
-        <h2>Formation</h2>
-        <div class="timeline-container">
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">2022-Présent</span>
-              <strong>Ingénieur IA & Data</strong>
-              <span class="company">- ECE Paris</span>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">Autonome 2024</span>
-              <strong>Semestre à l'international</strong>
-              <span class="company">- Baruch College New York</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="timeline" id="exp">
-        <h2>Expérience</h2>
-        <div class="timeline-container">
-          <!-- Timeline expérience -->
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">Janvier 2024</span>
-              <strong>Stage Dév Full-Stack</strong>
-              <span class="company">- Les Fabricants</span>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-date">Fevrier 2025</span>
-              <strong>SII</strong>
-              <span class="company">- R&D Data Analyst & IA</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="hobbies" id="hobbies">
-        <h2>Centres d’intérêt</h2>
-        <div class="hobbies-badges">
-          <span>Tennis de table</span>
-          <span>Sport automobile</span>
-          <span>Cyclisme</span>
-          <span>Mécanique</span>
-          <span>Management associatif</span>
-        </div>
-      </section>
-
-      <section id="projets" class="carrousel-section">
-        <h2>Projets</h2>
-        <div class="carrousel">
-          <button class="carrousel-btn carrousel-left">&#8678;</button>
-          <div class="carrousel-track">
-            <div class="carrousel-slide active">
-              <h3>IA conduite 2D</h3>
-              <p>
-                Simulation interactive d'intelligence artificielle
-                d'apprentissage par algos génétiques pour pilotage de voitures
-                virtuelles.
-              </p>
-              <a
-                target="_blank"
-                href="https://github.com/Sirteabagg/Projet_AI"
-                class="github-btn"
-              >
-                Voir sur GitHub
-              </a>
-            </div>
-            <div class="carrousel-slide">
-              <h3>Aide Immobiliere avec Data Analyse</h3>
-              <p>
-                Projet d'école : utilisation de l'algorithme de Dijkstra pour
-                optimiser les flux de production industrielle.
-              </p>
-              <a
-                target="_blank"
-                href="https://github.com/Sirteabagg/aide_immobiliere_lyon"
-                class="github-btn"
-              >
-                Voir sur GitHub
-              </a>
-            </div>
-            <div class="carrousel-slide">
-              <h3>Refonte Blablacar-like</h3>
-              <p>
-                Projet d'école : Création d'une plateforme de covoiturage
-                moderne, sécurisée, inspirée de Blablacar.
-              </p>
-              <a
-                target="_blank"
-                href="https://github.com/Sirteabagg/blablacar---remaster"
-                class="github-btn"
-              >
-                Voir sur GitHub
-              </a>
-            
-            </div>
-            <div class="carrousel-slide">
-              <h3>App de recrutement</h3>
-              <p>
-                Projet d'école : Création d'une plateforme de mise en relation entre entreprises et candidats
-                moderne, inspirée de HelloWork.
-              </p>
-              <a
-                target="_blank"
-                href="https://github.com/Sirteabagg/appRecrutement"
-                class="github-btn"
-              >
-                Voir sur GitHub
-              </a>
-          </div>
-        </div>
-          <button class="carrousel-btn carrousel-right">&#8680;</button>
-
-      </section>
-
-      <footer>
-        <p>
-          Portfolio & Projets IA :
-          <a href="https://github.com/Sirteabagg/"
-            ><strong>https://github.com/Sirteabagg/</strong></a
-          >
-        </p>
-      </footer>
+<section id="bots" aria-labelledby="titre-bots">
+  <div class="cadran"><h2 id="titre-bots"><span lang="fr">Une journée avec mes bots</span><span lang="en">A day with my bots</span></h2><p id="heure" aria-hidden="true">07:30</p></div>
+  <article class="chapitre pas" id="bot-1" data-chapitre>
+    <div class="scene">
+      <p class="quand"><span lang="fr">Du lundi au vendredi</span><span lang="en">Monday to Friday</span></p>
+      <h3>Research Agent</h3>
+      <p class="metier"><span lang="fr">L’éclaireur</span><span lang="en">The scout</span></p>
+      <p class="intro"><span lang="fr">Avant que ma journée commence, il fait ma veille sur le web, en français et en anglais. Il écarte ce qui est périmé, hors sujet ou déjà vu, et donne le lien de chaque trouvaille.</span><span lang="en">Before my day starts, he scans the web for me, in French and English. He drops anything outdated, off topic or already seen, and gives the link for every find.</span></p>
+      <p class="regle"><span lang="fr">Ce qu’il n’a pas pu confirmer, il le marque « à vérifier ».</span><span lang="en">What he couldn’t confirm, he marks “to check”.</span></p>
     </div>
-  </body>
+  </article>
+  <article class="chapitre pas" id="bot-2" data-chapitre>
+    <div class="scene">
+      <p class="quand"><span lang="fr">Du lundi au vendredi</span><span lang="en">Monday to Friday</span></p>
+      <h3>Chief</h3>
+      <p class="metier"><span lang="fr">Le secrétaire</span><span lang="en">The secretary</span></p>
+      <p class="intro"><span lang="fr">Il lit mes mails et ma liste en cours, puis m’écrit huit lignes : le programme du jour, trois priorités au plus, les réponses qui tardent.</span><span lang="en">He reads my email and my running list, then writes me eight lines: today’s plan, three priorities at most, replies that are overdue.</span></p>
+      <p class="regle"><span lang="fr">Il repasse à midi et à 17 h, et se tait s’il n’y a rien à dire.</span><span lang="en">He checks again at noon and 5 pm, and stays quiet if there’s nothing to say.</span></p>
+    </div>
+  </article>
+  <article class="chapitre pas" id="bot-3" data-chapitre>
+    <div class="scene">
+      <p class="quand"><span lang="fr">Le lundi</span><span lang="en">On Mondays</span></p>
+      <h3>Chasseur d’économies</h3>
+      <p class="metier"><span lang="fr">Le radin de l’équipe</span><span lang="en">The team’s penny-pincher</span></p>
+      <p class="intro"><span lang="fr">Il traque dans mes factures les abonnements oubliés, les hausses de prix et les essais gratuits sur le point de devenir payants.</span><span lang="en">He combs my invoices for forgotten subscriptions, price hikes and free trials about to start charging.</span></p>
+      <p class="regle"><span lang="fr">Il prépare la résiliation. J’appuie sur le bouton.</span><span lang="en">He prepares the cancellation. I press the button.</span></p>
+    </div>
+  </article>
+  <article class="chapitre pas" id="bot-4" data-chapitre>
+    <div class="scene">
+      <p class="quand"><span lang="fr">Quand je l’appelle</span><span lang="en">When I call him</span></p>
+      <h3>GitPilote</h3>
+      <p class="metier"><span lang="fr">Le développeur</span><span lang="en">The developer</span></p>
+      <p class="intro"><span lang="fr">Il lit un dépôt, corrige dans une branche à part, puis ouvre une pull request qui dit ce qui change et pourquoi.</span><span lang="en">He reads a repository, makes the fix on a separate branch, then opens a pull request saying what changes and why.</span></p>
+      <p class="regle"><span lang="fr">Fusionner reste ma décision.</span><span lang="en">Merging stays my decision.</span></p>
+    </div>
+  </article>
+  <article class="chapitre pas" id="bot-5" data-chapitre>
+    <div class="scene">
+      <p class="quand"><span lang="fr">Après une réunion</span><span lang="en">After a meeting</span></p>
+      <h3>Secréta Meet</h3>
+      <p class="metier"><span lang="fr">Le greffier</span><span lang="en">The clerk</span></p>
+      <p class="intro"><span lang="fr">Il part de la transcription de l’appel et en tire l’essentiel : les décisions, les actions, qui s’en charge et pour quand.</span><span lang="en">He takes the call transcript and pulls out what matters: decisions, actions, who owns them and by when.</span></p>
+      <p class="regle"><span lang="fr">Pas de transcription ? Il le dit, il n’invente rien.</span><span lang="en">No transcript? He says so, he makes nothing up.</span></p>
+    </div>
+  </article>
+  <article class="chapitre pas" id="bot-6" data-chapitre>
+    <div class="scene">
+      <p class="quand"><span lang="fr">Quand je l’appelle</span><span lang="en">When I call him</span></p>
+      <h3>AgentEval</h3>
+      <p class="metier"><span lang="fr">L’examinateur</span><span lang="en">The examiner</span></p>
+      <p class="intro"><span lang="fr">Il fait passer des examens aux autres bots : des scénarios de test, une note sur dix, les points faibles et ce qu’il faut améliorer.</span><span lang="en">He puts the other bots through exams: test scenarios, a score out of ten, weak spots and what to improve.</span></p>
+      <p class="regle"><span lang="fr">Il note, mais ne touche jamais au bot évalué.</span><span lang="en">He grades, but never touches the bot he’s testing.</span></p>
+    </div>
+  </article>
+</section>
+
+<section class="chapitre" id="bilan" data-chapitre>
+  <div class="scene">
+    <h2><span lang="fr">484 tâches terminées en décembre</span><span lang="en">484 tasks done in December</span></h2>
+    <p class="intro"><span lang="fr">Chaque feuille est une tâche. Moins de la moitié viennent directement de moi : les autres partent à heure fixe, ou un bot les confie à un autre.</span><span lang="en">Each sheet is a task. Fewer than half come straight from me: the rest start on a schedule, or one bot hands them to another.</span></p>
+    <p class="intro"><strong><span lang="fr">Ils lisent, cherchent et préparent seuls. Envoyer, payer ou publier : jamais sans mon oui.</span><span lang="en">They read, search and prepare on their own. Sending, paying or publishing: never without my yes.</span></strong></p>
+    <small><span lang="fr">Compté dans le système du 4 au 30 décembre 2026. Il s’appelle Rakazo : un projet open source que j’héberge et que j’adapte, avec un modèle local et un pont MCP qui confie le code à Claude Code.</span><span lang="en">Counted in the system from December 4 to 30, 2026. It’s called Rakazo: an open-source project I host and adapt, with a local model and an MCP bridge that hands code to Claude Code.</span></small>
+  </div>
+</section>
+
+<section class="chapitre" id="stocklear" data-chapitre>
+  <div class="scene">
+    <h2><span lang="fr">Stocklear : cinq mois, six outils</span><span lang="en">Stocklear: five months, six tools</span></h2>
+    <p class="intro"><span lang="fr">Mon stage en IA et automatisation, d’avril à août 2026, dans une place d’enchères B2B de surstocks.</span><span lang="en">My AI and automation internship, April to August 2026, at a B2B auction marketplace for overstock.</span></p>
+    <ul id="outils">
+        <li><button data-outil="0" aria-expanded="true" aria-controls="outil-0"><span lang="fr">Du ticket au SQL</span><span lang="en">From ticket to SQL</span></button><div id="outil-0"><p><span lang="fr">Un agent lit la demande d’une équipe et écrit la requête complexe qui y répond, environ dix fois plus vite qu’à la main.</span><span lang="en">An agent reads a team’s request and writes the complex query that answers it, about ten times faster than by hand.</span></p><small>Cursor, RAG, Redshift, Metabase</small></div></li>
+        <li><button data-outil="1" aria-expanded="false" aria-controls="outil-1"><span lang="fr">Les litiges sur photo</span><span lang="en">Disputes from photos</span></button><div id="outil-1" hidden><p><span lang="fr">L’acheteur se plaint, l’IA compare sa photo, sa déclaration et les critères du produit, puis conseille le SAV. Une personne tranche.</span><span lang="en">A buyer complains, AI compares the photo, the claim and the product’s criteria, then advises support. A person decides.</span></p><small>GPT-4o vision</small></div></li>
+        <li><button data-outil="2" aria-expanded="false" aria-controls="outil-2"><span lang="fr">Qui appeler en premier</span><span lang="en">Who to call first</span></button><div id="outil-2" hidden><p><span lang="fr">Un CRM qui réunit achats, appels et données d’entreprise pour classer les acheteurs, y compris selon leurs chances de décrocher.</span><span lang="en">A CRM that brings together purchases, calls and company data to rank buyers, including how likely they are to pick up.</span></p><small>Python, SQLite, Redshift, Aircall</small></div></li>
+        <li><button data-outil="3" aria-expanded="false" aria-controls="outil-3"><span lang="fr">Repryce, le juste prix</span><span lang="en">Repryce, the right price</span></button><div id="outil-3" hidden><p><span lang="fr">Un vendeur envoie son catalogue, l’outil recalcule les prix d’après les ventes passées, avec un score de confiance pour chacun.</span><span lang="en">A seller sends a catalog, the tool recalculates prices from past sales, with a confidence score for each.</span></p><small>Python, REST, PDF</small></div></li>
+        <li><button data-outil="4" aria-expanded="false" aria-controls="outil-4"><span lang="fr">Le prix dans le lot</span><span lang="en">The price inside the lot</span></button><div id="outil-4" hidden><p><span lang="fr">Quand un lot se vend d’un bloc, l’outil retrouve la valeur de chaque produit qu’il contient.</span><span lang="en">When a lot sells as one, the tool works out the value of each product inside.</span></p></div></li>
+        <li><button data-outil="5" aria-expanded="false" aria-controls="outil-5"><span lang="fr">Des tickets Jira clairs</span><span lang="en">Clear Jira tickets</span></button><div id="outil-5" hidden><p><span lang="fr">Une demande floue entre, un ticket prêt à traiter sort.</span><span lang="en">A vague request goes in, a ticket ready to work on comes out.</span></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapitre" id="voix" data-chapitre>
+  <div class="scene">
+    <h2><span lang="fr">Alfred, la voix qui reste chez moi</span><span lang="en">Alfred, the voice that stays home</span></h2>
+    <p class="intro"><span lang="fr">Mon assistant vocal écoute, réfléchit et répond sur un Mac, sans clé cloud. Whisper entend, Qwen3 comprend, une voix clonée répond, et 17 outils lui permettent d’agir.</span><span lang="en">My voice assistant listens, thinks and answers on a Mac, with no cloud key. Whisper hears, Qwen3 understands, a cloned voice answers, and 17 tools let him act.</span></p>
+    <p class="intro"><span lang="fr">Sur mon banc d’essai de gestion de tâches, il réussit 91 % des demandes.</span><span lang="en">On my task-management benchmark, he gets 91% of requests right.</span></p>
+    <div class="actions"><a class="bouton" href="https://github.com/ethan1384/alfred"><span lang="fr">Voir le code</span><span lang="en">See the code</span></a></div>
+  </div>
+</section>
+
+<section class="plein" id="aussi" data-chapitre>
+  <div class="deux">
+    <h2><span lang="fr">Aussi construits</span><span lang="en">Also built</span></h2>
+    <ul class="lignes">
+      <li><h3>La Coloc</h3><p><span lang="fr">Une maison miniature en 3D, ajoutée à l’application de mes bots, pour les retrouver chez eux.</span><span lang="en">A miniature 3D house, added to my bots’ app, where I can visit them at home.</span></p></li>
+      <li><h3><span lang="fr">Un standard téléphonique</span><span lang="en">A phone line</span></h3><p><span lang="fr">Comprend la panne, ouvre le ticket, propose un rendez-vous. Répond en 1,02 s en médiane, sans cloud. Prototype testé avec des voix de synthèse.</span><span lang="en">Understands the fault, opens the ticket, offers an appointment. Replies in 1.02 s median, no cloud. Prototype tested with synthetic voices.</span></p></li>
+      <li><h3><span lang="fr">Les bus de Montréal pour les IA</span><span lang="en">Montréal buses for AIs</span></h3><p><span lang="fr">Un serveur MCP qui donne à un agent les horaires d’autobus de la STM et la météo du Québec.</span><span lang="en">An MCP server that gives an agent STM bus schedules and Québec weather.</span></p></li>
+      <li><h3><span lang="fr">Des fiches de révision</span><span lang="en">Study sheets</span></h3><p><span lang="fr">Transforme jusqu’à 20 cours en PDF en une fiche d’examen dont chaque point renvoie à sa page d’origine.</span><span lang="en">Turns up to 20 PDF courses into one exam sheet where each point links back to its source page.</span></p></li>
+    </ul>
+  </div>
+  <div class="deux">
+    <h2><span lang="fr">Mon parcours</span><span lang="en">My path</span></h2>
+    <ul class="lignes">
+      <li><h3>ECE Paris<time>2022 – 2027</time></h3><p><span lang="fr">Diplôme d’ingénieur, spécialisation IA et data. Dernière année.</span><span lang="en">Engineering degree, AI and data specialization. Final year.</span></p></li>
+      <li><h3>Stocklear<time><span lang="fr">Avril – août 2026</span><span lang="en">April – August 2026</span></time></h3><p><span lang="fr">Stage en ingénierie IA et automatisation, cinq mois.</span><span lang="en">AI engineering and automation internship, five months.</span></p></li>
+      <li><h3>Baruch College, New York<time><span lang="fr">Automne 2024</span><span lang="en">Fall 2024</span></time></h3><p><span lang="fr">Un semestre d’échange qui m’a donné envie de travailler en Amérique du Nord.</span><span lang="en">An exchange semester that made me want to work in North America.</span></p></li>
+      <li><h3>SII, Les Fabricants<time>2024 – 2025</time></h3><p><span lang="fr">Deux stages courts : application Python et prompt engineering, puis développement web en équipe.</span><span lang="en">Two short internships: a Python application and prompt engineering, and web development on a team.</span></p></li>
+      <li><h3><span lang="fr">Association de karting</span><span lang="en">Karting association</span><time>2023 – 2024</time></h3><p><span lang="fr">Fondateur et président, avec une équipe de sept personnes.</span><span lang="en">Founder and president, with a team of seven.</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapitre fin" id="contact" data-chapitre>
+  <div class="scene">
+    <form id="convention">
+      <h2><span lang="fr">Il ne manque que votre nom</span><span lang="en">All it needs is your name</span></h2>
+      <dl>
+        <div><dt><span lang="fr">Stagiaire</span><span lang="en">Intern</span></dt><dd>Ethan Petain, ECE Paris</dd></div>
+        <div><dt><span lang="fr">Mission</span><span lang="en">Role</span></dt><dd><span lang="fr">IA et automatisation</span><span lang="en">AI and automation</span></dd></div>
+        <div><dt><span lang="fr">Lieu</span><span lang="en">Place</span></dt><dd>Montréal</dd></div>
+        <div><dt><span lang="fr">Durée</span><span lang="en">Length</span></dt><dd><span lang="fr">Six mois, dès mars 2027</span><span lang="en">Six months, from March 2027</span></dd></div>
+        <div><dt><span lang="fr">Fourni avec</span><span lang="en">Comes with</span></dt><dd><span lang="fr">Vingt bots</span><span lang="en">Twenty bots</span></dd></div>
+        <div class="vide"><dt><label for="entreprise"><span lang="fr">Entreprise</span><span lang="en">Company</span></label></dt><dd><input id="entreprise" type="text" maxlength="60" autocomplete="organization"></dd></div>
+      </dl>
+      <button><span lang="fr">Proposer un entretien</span><span lang="en">Set up an interview</span></button>
+      <small><span lang="fr">Ouvre un mail déjà rédigé. Rien n’est envoyé sans vous.</span><span lang="en">Opens an email that’s already written. Nothing is sent without you.</span></small>
+    </form>
+    <p class="actions"><span id="adresse">ethan.petain@gmail.com</span><button id="copier" type="button"><span lang="fr">Copier</span><span lang="en">Copy</span></button><a class="bouton" href="https://www.linkedin.com/in/ethan-petain">LinkedIn</a><a class="bouton" href="https://github.com/ethan1384">GitHub</a><span id="copie" role="status" hidden><span lang="fr">Copié</span><span lang="en">Copied</span></span></p>
+  </div>
+</section>
+</main>
+<footer><span lang="fr">Ethan Petain, 2026. Ni traceur ni cookie.</span><span lang="en">Ethan Petain, 2026. No trackers, no cookies.</span></footer>
+<script type="module" src="page.js"></script>
+</body>
 </html>
