@@ -83,11 +83,27 @@ button:active,.bouton:active{transform:scale(.97)}
 /* Partie claire, sans 3D */
 .plein{background:#fff;color:var(--prune);padding:clamp(72px,10vw,150px) max(3.4vw,16px);position:relative}
 .deux{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:30px clamp(28px,5vw,90px)}
-.deux+.deux{margin-top:clamp(60px,8vw,110px)}
+.projets+.deux{margin-top:clamp(60px,8vw,110px)}
 .deux h2{font-size:clamp(30px,3.2vw,48px)}
 .lignes{list-style:none;margin:0;padding:0}
 .lignes li{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,6fr);gap:6px 28px;padding:22px 0;border-top:1.5px solid var(--prune)}
 .lignes time{color:var(--doux);display:block;font:500 16px/1.4 var(--texte);letter-spacing:0;margin-top:4px}
+
+/* Les projets : trois en grand avec leur résultat, trois en plus petit. */
+.projets ul{list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0}
+.projets li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3.4fr);gap:10px clamp(24px,3.5vw,64px);padding:22px 0;border-top:1.5px solid var(--prune)}
+.projets .grand{padding:clamp(26px,3vw,44px) 0}
+.projets small{display:block;margin-top:7px;color:var(--doux);font:500 16px/1.4 var(--texte);letter-spacing:0}
+.projets .grand h3{font-size:clamp(28px,2.7vw,42px);line-height:1.05;letter-spacing:-.025em}
+.projets .grand>p{font-size:clamp(17px,1.25vw,20px)}
+.projets li>p{max-width:56ch}
+.resultat strong{display:block;font:600 22px/1.15 var(--titre);letter-spacing:-.01em}
+.grand .resultat strong{font-size:clamp(34px,3.2vw,52px);line-height:1;letter-spacing:-.035em;color:var(--framboise);white-space:nowrap}
+.resultat span span{display:block;margin-top:6px}
+.projets a{display:inline-block;font-weight:600;padding:10px 0}
+.projets div>a:first-child{padding-top:0}
+@media(min-width:901px){.blanc .barre{background:#fff}}
+.projets a:hover{color:var(--framboise)}
 
 /* La convention : une vraie feuille, avec une ligne vide. */
 .fin{min-height:130vh}
@@ -120,7 +136,7 @@ footer{position:relative;z-index:1;background:var(--prune);color:#f3dcd8;padding
   #stocklear{min-height:0;padding-bottom:20svh;padding-top:44svh}#stocklear .scene{position:static;min-height:0;background:var(--papier);border-radius:4px;padding:22px 18px 8px;box-shadow:0 34px 70px -34px rgba(43,10,30,.5)}
   .ouverture .intro{max-width:none}
   .fin{min-height:0}.fin .scene{position:static;padding-top:46svh}
-  .deux,.lignes li{grid-template-columns:minmax(0,1fr)}
+  .deux,.lignes li,.projets li{grid-template-columns:minmax(0,1fr)}.projets div:empty{display:none}
   .etiquette{font-size:14px;padding:7px 10px}
   #convention dl div{grid-template-columns:minmax(0,6.4em) minmax(0,1fr)}
 }

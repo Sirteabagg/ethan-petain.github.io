@@ -379,6 +379,7 @@ function cadre() { L = innerWidth; H = toile.clientHeight || innerHeight; rendu.
 function ambiance(k, i0, u) {
   fond.lerpColors(CIEL[i0], CIEL[i0 + 1], u); halo.lerpColors(LUEUR[i0], LUEUR[i0 + 1], u);
   racine.style.setProperty("--ciel", "#" + fond.getHexString()); racine.style.setProperty("--halo", "#" + halo.getHexString()); racine.classList.toggle("nuit", NUIT(k));
+  const clair = chapitres[5].getBoundingClientRect(); racine.classList.toggle("blanc", clair.top <= 0 && clair.bottom > 80); // la barre devient opaque sur la partie blanche
   textes.forEach((x, n) => { if (x) { const la = borne((0.5 - Math.max(DEBUTS[n] - k, k - FINS[n], 0)) * 5).toFixed(2); if (x.la !== la) { x.la = la; x.style.setProperty("--la", la); x.style.visibility = la === "0.00" ? "hidden" : ""; } } });
   const actif = borne(Math.round(k), 1, 6) - 1; lignes.forEach((x, n) => x.classList.toggle("actif", n === actif));
   const j = borne(k, 0, 6), a = Math.floor(j), m = Math.round(lerp(HEURES[a], HEURES[a + 1], doux(j - a)) * 60), txt = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); if (heure.textContent !== txt) heure.textContent = txt;
