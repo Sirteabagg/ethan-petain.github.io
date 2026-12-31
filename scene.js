@@ -126,7 +126,7 @@ const PAS = [
   (o, f, i, t) => {
     if (i > N * 0.42) return tapis(o, f, i);
     const bon = i % 70 === 0, tour = f.b * 6.283 + t * (0.16 + f.c * 0.1), r = bon ? 1.75 : 2.7 + f.a * 1.7, h = bon ? 1.75 + Math.sin(t + i) * 0.12 : -2.4 + f.d * (petit ? 4.2 : 5.4);
-    o.p.set(Math.cos(tour) * r, h, Math.sin(tour) * r - 0.6); debout(o, 0, -tour + Math.PI / 2 + (bon ? 0 : f.c), Math.sin(t + i) * 0.12); o.s = bon ? 0.66 : 0.42 * (1 - borne((Math.sin(tour) - 0.1) * 5) * borne((2.6 - Math.abs(o.p.x)) * 2)); o.vif = bon ? 1 : 0;
+    const x = Math.cos(tour) * r; o.p.set(petit || x > 0 ? x : x * 0.7, h, Math.sin(tour) * r - 0.6); /* à gauche, la ronde se resserre pour laisser la place au texte */ debout(o, 0, -tour + Math.PI / 2 + (bon ? 0 : f.c), Math.sin(t + i) * 0.12); o.s = bon ? 0.66 : 0.42 * (1 - borne((Math.sin(tour) - 0.1) * 5) * borne((2.6 - Math.abs(o.p.x)) * 2)); o.vif = bon ? 1 : 0;
   },
   /* Chief : le courrier descend en spirale et se range en trois piles. */
   (o, f, i, t) => {
@@ -351,10 +351,19 @@ function survoler() {
 
 /* ---------- Défilement ---------- */
 const chapitres = [...document.querySelectorAll("[data-chapitre]")], textes = chapitres.map(c => c.querySelector(".scene"));
+/* Les bots tiennent dans un seul chapitre : la scène y passe de la formation 1 à la formation 6. */
+const DEBUTS = [0, 1, 7, 8, 9, 10, 11], FINS = [0, 6, 7, 8, 9, 10, 11], lignes = [...document.querySelectorAll("#equipe li")];
 const heure = document.getElementById("heure"), etiquettes = [...document.querySelectorAll(".etiquette")];
 function position() {
   const h = innerHeight; let k = 0;
-  chapitres.forEach((s, i) => { if (i) { const u = borne((h * 0.98 - s.getBoundingClientRect().top) / (h * 0.86)); if (u > 0) k = i - 1 + u; } });
+  chapitres.forEach((s, i) => {
+    if (!i) return;
+    const r = s.getBoundingClientRect(), u = borne((h * 0.98 - r.top) / (h * 0.86)); if (u <= 0) return;
+    k = lerp(FINS[i - 1], DEBUTS[i], u);
+    if (u === 1 && FINS[i] > DEBUTS[i]) { // chaque bot tient sa pose un moment, puis laisse la place au suivant
+      const n = FINS[i] - DEBUTS[i], x = borne((h * 0.12 - r.top) / (r.height - h * 0.86) * (n + 1) - 0.5, 0, n), a = Math.floor(x); k += a + borne((x - a - 0.25) * 2);
+    }
+  });
   return k;
 }
 const etiqueter = (el, texte, x, y, z) => { v.set(x, y, z).project(camera); if (el.textContent !== texte) el.textContent = texte; el.style.opacity = 1; el.style.transform = `translate(${borne((v.x + 1) / 2 * L, 70, L - 70).toFixed(1)}px,${((1 - v.y) / 2 * H).toFixed(1)}px) translate(-50%,-100%)`; };
@@ -370,8 +379,8 @@ function cadre() { L = innerWidth; H = toile.clientHeight || innerHeight; rendu.
 function ambiance(k, i0, u) {
   fond.lerpColors(CIEL[i0], CIEL[i0 + 1], u); halo.lerpColors(LUEUR[i0], LUEUR[i0 + 1], u);
   racine.style.setProperty("--ciel", "#" + fond.getHexString()); racine.style.setProperty("--halo", "#" + halo.getHexString()); racine.classList.toggle("nuit", NUIT(k));
-  textes.forEach((x, n) => { if (x) { const la = borne((0.5 - Math.abs(k - n)) * 5).toFixed(2); if (x.la !== la) { x.la = la; x.style.setProperty("--la", la); x.style.visibility = la === "0.00" ? "hidden" : ""; } } });
-  racine.style.setProperty("--cadran", borne(Math.min((k - 0.5) * 4, (6.5 - k) * 4)).toFixed(2));
+  textes.forEach((x, n) => { if (x) { const la = borne((0.5 - Math.max(DEBUTS[n] - k, k - FINS[n], 0)) * 5).toFixed(2); if (x.la !== la) { x.la = la; x.style.setProperty("--la", la); x.style.visibility = la === "0.00" ? "hidden" : ""; } } });
+  const actif = borne(Math.round(k), 1, 6) - 1; lignes.forEach((x, n) => x.classList.toggle("actif", n === actif));
   const j = borne(k, 0, 6), a = Math.floor(j), m = Math.round(lerp(HEURES[a], HEURES[a + 1], doux(j - a)) * 60), txt = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); if (heure.textContent !== txt) heure.textContent = txt;
 }
 

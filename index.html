@@ -24,6 +24,7 @@
 
 <header class="barre">
   <a class="nom" href="#debut">Ethan Petain</a>
+  <a class="lien" href="#stocklear"><span lang="fr">Expérience</span><span lang="en">Experience</span></a>
   <button id="langue"><span lang="fr">English</span><span lang="en">Français</span></button>
   <a class="bouton clair" href="#contact"><span lang="fr">Me contacter</span><span lang="en">Contact me</span></a>
 </header>
@@ -37,62 +38,18 @@
   </div>
 </section>
 
-<section id="bots" aria-labelledby="titre-bots">
-  <div class="cadran"><h2 id="titre-bots"><span lang="fr">Une journée avec mes bots</span><span lang="en">A day with my bots</span></h2><p id="heure" aria-hidden="true">07:30</p></div>
-  <article class="chapitre pas" id="bot-1" data-chapitre>
-    <div class="scene">
-      <p class="quand"><span lang="fr">Du lundi au vendredi</span><span lang="en">Monday to Friday</span></p>
-      <h3>Research Agent</h3>
-      <p class="metier"><span lang="fr">L’éclaireur</span><span lang="en">The scout</span></p>
-      <p class="intro"><span lang="fr">Avant que ma journée commence, il fait ma veille sur le web, en français et en anglais. Il écarte ce qui est périmé, hors sujet ou déjà vu, et donne le lien de chaque trouvaille.</span><span lang="en">Before my day starts, he scans the web for me, in French and English. He drops anything outdated, off topic or already seen, and gives the link for every find.</span></p>
-      <p class="regle"><span lang="fr">Ce qu’il n’a pas pu confirmer, il le marque « à vérifier ».</span><span lang="en">What he couldn’t confirm, he marks “to check”.</span></p>
-    </div>
-  </article>
-  <article class="chapitre pas" id="bot-2" data-chapitre>
-    <div class="scene">
-      <p class="quand"><span lang="fr">Du lundi au vendredi</span><span lang="en">Monday to Friday</span></p>
-      <h3>Chief</h3>
-      <p class="metier"><span lang="fr">Le secrétaire</span><span lang="en">The secretary</span></p>
-      <p class="intro"><span lang="fr">Il lit mes mails et ma liste en cours, puis m’écrit huit lignes : le programme du jour, trois priorités au plus, les réponses qui tardent.</span><span lang="en">He reads my email and my running list, then writes me eight lines: today’s plan, three priorities at most, replies that are overdue.</span></p>
-      <p class="regle"><span lang="fr">Il repasse à midi et à 17 h, et se tait s’il n’y a rien à dire.</span><span lang="en">He checks again at noon and 5 pm, and stays quiet if there’s nothing to say.</span></p>
-    </div>
-  </article>
-  <article class="chapitre pas" id="bot-3" data-chapitre>
-    <div class="scene">
-      <p class="quand"><span lang="fr">Le lundi</span><span lang="en">On Mondays</span></p>
-      <h3>Chasseur d’économies</h3>
-      <p class="metier"><span lang="fr">Le radin de l’équipe</span><span lang="en">The team’s penny-pincher</span></p>
-      <p class="intro"><span lang="fr">Il traque dans mes factures les abonnements oubliés, les hausses de prix et les essais gratuits sur le point de devenir payants.</span><span lang="en">He combs my invoices for forgotten subscriptions, price hikes and free trials about to start charging.</span></p>
-      <p class="regle"><span lang="fr">Il prépare la résiliation. J’appuie sur le bouton.</span><span lang="en">He prepares the cancellation. I press the button.</span></p>
-    </div>
-  </article>
-  <article class="chapitre pas" id="bot-4" data-chapitre>
-    <div class="scene">
-      <p class="quand"><span lang="fr">Quand je l’appelle</span><span lang="en">When I call him</span></p>
-      <h3>GitPilote</h3>
-      <p class="metier"><span lang="fr">Le développeur</span><span lang="en">The developer</span></p>
-      <p class="intro"><span lang="fr">Il lit un dépôt, corrige dans une branche à part, puis ouvre une pull request qui dit ce qui change et pourquoi.</span><span lang="en">He reads a repository, makes the fix on a separate branch, then opens a pull request saying what changes and why.</span></p>
-      <p class="regle"><span lang="fr">Fusionner reste ma décision.</span><span lang="en">Merging stays my decision.</span></p>
-    </div>
-  </article>
-  <article class="chapitre pas" id="bot-5" data-chapitre>
-    <div class="scene">
-      <p class="quand"><span lang="fr">Après une réunion</span><span lang="en">After a meeting</span></p>
-      <h3>Secréta Meet</h3>
-      <p class="metier"><span lang="fr">Le greffier</span><span lang="en">The clerk</span></p>
-      <p class="intro"><span lang="fr">Il part de la transcription de l’appel et en tire l’essentiel : les décisions, les actions, qui s’en charge et pour quand.</span><span lang="en">He takes the call transcript and pulls out what matters: decisions, actions, who owns them and by when.</span></p>
-      <p class="regle"><span lang="fr">Pas de transcription ? Il le dit, il n’invente rien.</span><span lang="en">No transcript? He says so, he makes nothing up.</span></p>
-    </div>
-  </article>
-  <article class="chapitre pas" id="bot-6" data-chapitre>
-    <div class="scene">
-      <p class="quand"><span lang="fr">Quand je l’appelle</span><span lang="en">When I call him</span></p>
-      <h3>AgentEval</h3>
-      <p class="metier"><span lang="fr">L’examinateur</span><span lang="en">The examiner</span></p>
-      <p class="intro"><span lang="fr">Il fait passer des examens aux autres bots : des scénarios de test, une note sur dix, les points faibles et ce qu’il faut améliorer.</span><span lang="en">He puts the other bots through exams: test scenarios, a score out of ten, weak spots and what to improve.</span></p>
-      <p class="regle"><span lang="fr">Il note, mais ne touche jamais au bot évalué.</span><span lang="en">He grades, but never touches the bot he’s testing.</span></p>
-    </div>
-  </article>
+<section class="chapitre" id="bots" aria-labelledby="titre-bots" data-chapitre>
+  <div class="scene">
+    <div class="cadran"><h2 id="titre-bots"><span lang="fr">Une journée avec mes bots</span><span lang="en">A day with my bots</span></h2><p id="heure" aria-hidden="true">07:30</p></div>
+    <ul id="equipe">
+      <li><h3>Research Agent<span class="metier"><span lang="fr">, l’éclaireur</span><span lang="en">, the scout</span></span></h3><p><span lang="fr">Fait ma veille sur le web et donne le lien de chaque trouvaille.</span><span lang="en">Scans the web for me and gives the link for every find.</span></p></li>
+      <li><h3>Chief<span class="metier"><span lang="fr">, le secrétaire</span><span lang="en">, the secretary</span></span></h3><p><span lang="fr">Lit mes mails et m’écrit le programme du jour en huit lignes.</span><span lang="en">Reads my email and writes me today’s plan in eight lines.</span></p></li>
+      <li><h3>Chasseur d’économies<span class="metier"><span lang="fr">, le radin</span><span lang="en">, the penny-pincher</span></span></h3><p><span lang="fr">Traque dans mes factures les abonnements oubliés et les hausses de prix.</span><span lang="en">Combs my invoices for forgotten subscriptions and price hikes.</span></p></li>
+      <li><h3>GitPilote<span class="metier"><span lang="fr">, le développeur</span><span lang="en">, the developer</span></span></h3><p><span lang="fr">Corrige le code dans une branche à part. Fusionner reste ma décision.</span><span lang="en">Fixes code on a separate branch. Merging stays my decision.</span></p></li>
+      <li><h3>Secréta Meet<span class="metier"><span lang="fr">, le greffier</span><span lang="en">, the clerk</span></span></h3><p><span lang="fr">Tire de mes réunions les décisions, les actions et qui s’en charge.</span><span lang="en">Pulls decisions, actions and owners out of my meetings.</span></p></li>
+      <li><h3>AgentEval<span class="metier"><span lang="fr">, l’examinateur</span><span lang="en">, the examiner</span></span></h3><p><span lang="fr">Fait passer des examens aux autres bots et les note sur dix.</span><span lang="en">Puts the other bots through exams and scores them out of ten.</span></p></li>
+    </ul>
+  </div>
 </section>
 
 <section class="chapitre" id="bilan" data-chapitre>

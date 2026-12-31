@@ -34,8 +34,9 @@ button:active,.bouton:active{transform:scale(.97)}
 .barre>*{pointer-events:auto}
 .barre .nom{font:600 21px/1 var(--titre);letter-spacing:-.02em;text-decoration:none;margin-right:auto;padding:12px 0}
 .barre button,.barre .bouton{min-height:44px;padding:10px 18px;font-size:16px}
-#langue{background:var(--ciel);color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
-#langue:hover{background:var(--encre);color:var(--ciel)}
+.barre .lien{font:600 16px/1.2 var(--texte);text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:99px}
+#langue,.barre .lien{background:var(--ciel);color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
+#langue:hover,.barre .lien:hover{background:var(--encre);color:var(--ciel)}
 
 
 .creux{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}
@@ -47,23 +48,22 @@ button:active,.bouton:active{transform:scale(.97)}
 .intro{font-size:clamp(17px,1.4vw,22px);max-width:42ch}
 .scene small{font-size:14px;line-height:1.5;max-width:58ch}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.ouverture{min-height:150vh}
+.ouverture{min-height:130vh}
+#bilan{min-height:140vh}
 .ouverture .scene{width:100%;align-content:start;padding-top:clamp(84px,12vh,130px);gap:22px}
 .ouverture h1{max-width:15.5em}
 .ouverture .intro{max-width:min(76ch,64vw)}
 
-/* La journée des bots, sous une grande horloge fixe. */
-#bots{position:relative}
-.cadran{position:sticky;top:clamp(76px,10vh,104px);z-index:1;height:0;padding-inline:max(3.4vw,16px);opacity:var(--cadran,0)}
+/* La journée des bots : un seul écran, l'horloge avance et la ligne du bot en scène s'allume. */
+#bots{min-height:220vh}
+#bots .scene{align-content:space-between;gap:18px;padding-block:clamp(76px,10vh,104px) clamp(24px,5vh,56px)}
 .cadran h2{font:600 clamp(18px,1.6vw,25px)/1.2 var(--titre);letter-spacing:-.015em}
-#heure{font:600 clamp(92px,14.5vw,250px)/.86 var(--titre);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-left:-.05em}
-.pas{min-height:165vh}
-.pas .scene{align-content:end;gap:8px;padding-bottom:clamp(36px,8vh,84px)}
-.pas h3{font-size:clamp(34px,3.7vw,60px);line-height:1;letter-spacing:-.03em}
-.quand{font-weight:600}
-.metier{font:500 clamp(19px,1.6vw,25px)/1.2 var(--titre)}
-.pas .intro{margin-top:10px}
-.regle{font-weight:700;font-size:clamp(17px,1.4vw,22px);max-width:42ch;margin-top:4px}
+#heure{font:600 clamp(80px,min(12vw,19vh),210px)/.86 var(--titre);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-left:-.05em}
+#equipe{list-style:none;margin:0;padding:0;width:100%;pointer-events:auto}
+#equipe li{padding:clamp(6px,1.1vh,12px) 0}
+#equipe h3{font-size:clamp(20px,1.75vw,28px);transition:color .2s}
+#equipe .metier{font-weight:400}
+#equipe .actif h3{color:var(--framboise)}.nuit #equipe .actif h3{color:var(--jaune)}
 
 .etiquette{position:fixed;left:0;top:0;z-index:2;pointer-events:none;background:var(--papier);color:var(--prune);font:600 16px/1 var(--texte);padding:9px 13px;border-radius:99px;opacity:0;transition:opacity .2s;white-space:nowrap}
 
@@ -110,19 +110,22 @@ footer{position:relative;z-index:1;background:var(--prune);color:#f3dcd8;padding
 
 @media(max-width:900px){
   .barre{position:absolute;padding-block:12px}
-  .barre .clair{display:none}
+  .barre .clair{display:none}.barre .nom{white-space:nowrap}.barre .lien{box-shadow:none;background:none;padding-inline:8px}
   .scene,#stocklear .scene,.fin .scene{width:100%;align-content:end;padding-block:76px 26px;gap:12px}
-  .ouverture{min-height:135svh}.ouverture .scene{align-content:start;padding-top:86px;gap:18px}
-  .chapitre{min-height:170svh}.pas{min-height:160svh}
-  .cadran{top:26px}#heure{font-size:clamp(76px,23vw,180px)}
-  .pas .scene{padding-bottom:26px;gap:6px}
+  main .ouverture{min-height:120svh}.ouverture .scene{align-content:start;padding-top:86px;gap:18px}
+  .chapitre{min-height:170svh}#bots{min-height:220svh}#bilan{min-height:140svh}
+  #bots .scene{padding-block:72px 22px}#heure{font-size:clamp(68px,min(21vw,13vh),150px)}
+  /* Téléphone : tous les noms, et l'explication du bot en scène seulement. */
+  #equipe li{padding:4px 0}#equipe li:not(.actif) p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#equipe .actif p{min-height:3em}
   #stocklear{min-height:0;padding-bottom:20svh;padding-top:44svh}#stocklear .scene{position:static;min-height:0;background:var(--papier);border-radius:4px;padding:22px 18px 8px;box-shadow:0 34px 70px -34px rgba(43,10,30,.5)}
-  .ouverture .intro{max-width:none}.pas h3{font-size:clamp(28px,7.5vw,56px)}
+  .ouverture .intro{max-width:none}
   .fin{min-height:0}.fin .scene{position:static;padding-top:46svh}
   .deux,.lignes li{grid-template-columns:minmax(0,1fr)}
   .etiquette{font-size:14px;padding:7px 10px}
   #convention dl div{grid-template-columns:minmax(0,6.4em) minmax(0,1fr)}
 }
+/* Petit téléphone : seul le bot en scène est nommé, pour ne pas le recouvrir. */
+@media(max-width:900px) and (max-height:740px){#equipe li:not(.actif){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Fenêtre basse : la convention défile au lieu d'être coupée. */
-@media(min-width:901px) and (max-height:820px){.fin .scene{position:relative}.fin{min-height:0}#convention{gap:12px;padding-block:22px}#convention dl div{padding:5px 0}#stocklear .scene{gap:8px;padding-block:74px 16px}#stocklear h2{font-size:clamp(34px,3.7vw,56px)}}
+@media(min-width:901px) and (max-height:820px){#bots .scene{gap:10px;padding-block:72px 16px}#equipe li{padding:4px 0}#equipe p{line-height:1.35}.fin .scene{position:relative}.fin{min-height:0}#convention{gap:12px;padding-block:22px}#convention dl div{padding:5px 0}#stocklear .scene{gap:8px;padding-block:74px 16px}#stocklear h2{font-size:clamp(34px,3.7vw,56px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
